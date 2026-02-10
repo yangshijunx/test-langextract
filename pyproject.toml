@@ -1,0 +1,27 @@
+[project]
+name = "novel-extraction"
+version = "0.1.0"
+description = "Extract characters from Chinese novels using langextract with custom providers"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "langextract>=0.1.0",
+    "requests>=2.31.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+]
+
+[project.entry-points."langextract.providers"]
+# Register custom provider for automatic discovery
+# This allows langextract to find the provider without manual import
+novel_extraction = "custom_provider:OpenAICompatibleLanguageModel"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["custom_provider.py", "extract_characters.py"]
